@@ -187,15 +187,16 @@
       object-fit: cover;
       display: block;
     }
-    .screen-fallback {
+    .screen-graphic {
       width: 100%;
       height: 100%;
-      padding: 12px;
+      padding: 14px;
       display: none;
       align-items: center;
       justify-content: center;
+      background: linear-gradient(145deg, #f4f7f6, #e7eee9);
     }
-    .screen-fallback svg { width: 100%; height: 100%; display: block; }
+    .screen-graphic svg { width: 100%; height: 100%; display: block; }
     .screen-caption {
       position: absolute;
       inset-inline: 0;
@@ -256,11 +257,11 @@
     }
     .compass-plate:active { cursor: grabbing; }
 
-    /* Upright Center Hub with Full-Bleed Logo */
+    /* Upright Center Hub Showing Only Logo */
     .compass-hub {
       position: absolute;
-      width: 98px;
-      height: 98px;
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
       background: #ffffff;
       border: 2.5px solid var(--gold);
@@ -277,17 +278,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-    .hub-num {
-      position: absolute;
-      bottom: 4px;
-      background: rgba(9, 51, 38, 0.85);
-      color: #f6e2b3;
-      font-size: 0.68rem;
-      font-weight: 800;
-      line-height: 1.1;
-      padding: 2px 7px;
-      border-radius: 999px;
     }
 
     .step-controls { display: flex; align-items: center; gap: 10px; }
@@ -360,15 +350,16 @@
       object-fit: cover;
       display: block;
     }
-    .big-box-fallback {
+    .big-box-graphic {
       width: 100%;
       height: 100%;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      background: linear-gradient(145deg, #f4f7f6, #e7eee9);
     }
-    .big-box-fallback svg { width: 150px; height: 130px; }
+    .big-box-graphic svg { width: 100%; height: 100%; max-width: 280px; }
     .big-box-body { padding: 16px; }
     .big-box-top {
       display: flex;
@@ -512,7 +503,7 @@
       <div class="stage-box">
         <div class="screen-frame">
           <img class="screen-photo" id="stagePhoto" src="assets/doors.webp" alt="" />
-          <div class="screen-fallback" id="stageFallback"></div>
+          <div class="screen-graphic" id="stageGraphic"></div>
           <div class="screen-caption">
             <span class="screen-name" id="stageName"></span>
             <span class="screen-cat" id="stageCat"></span>
@@ -521,12 +512,11 @@
 
         <div class="compass-wrap">
           <div class="pointer-top" aria-hidden="true"></div>
-          <div class="compass-plate" id="compassPlate" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-label="Service Compass">
+          <div class="compass-plate" id="compassPlate" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1" aria-label="Service Compass">
             <svg id="compassDial" viewBox="0 0 194 194" width="194" height="194" aria-hidden="true"></svg>
           </div>
           <div class="compass-hub" aria-hidden="true">
             <img src="assets/logo.jpg" alt="" onerror="this.style.display='none';" />
-            <span class="hub-num" id="hubNum">1 / 12</span>
           </div>
         </div>
 
@@ -542,7 +532,7 @@
     <section class="panel" id="servicesSection">
       <div class="panel-head">
         <h2 class="panel-title" id="servicesTitle">دليل الخدمات الكامل</h2>
-        <span class="panel-note" id="servicesCount">12 / 12</span>
+        <span class="panel-note" id="servicesCount">11 / 11</span>
       </div>
 
       <div class="filter-row" id="filterRow"></div>
@@ -683,13 +673,13 @@
       {
         id: "maintenance",
         cat: "maintenance",
-        image: "assets/glass-balustrades.webp",
-        arName: "الصيانة والإصلاح ودرابزين",
-        enName: "Maintenance & Railings",
+        image: "",
+        arName: "الصيانة والإصلاح والهاردوير",
+        enName: "Maintenance & Hardware",
         arCat: "الصيانة",
         enCat: "Maintenance",
-        arDesc: "صيانة الأبواب والنوافذ وتبديل الإكسسوارات والربلات.",
-        enDesc: "Door and window servicing, hardware and seal replacement."
+        arDesc: "صيانة الأبواب والنوافذ، تبديل الإكسسوارات والربلات والمفصلات.",
+        enDesc: "Door and window maintenance, hardware, hinges, and seal replacement."
       }
     ];
 
@@ -748,21 +738,31 @@
       }
     };
 
-    function fallbackSvgMarkup(id) {
-      const icons = {
-        doors: `<rect x="44" y="18" width="72" height="104" rx="4" fill="none" stroke="#0f4c3a" stroke-width="5"/><line x1="80" y1="18" x2="80" y2="122" stroke="#b68b3a" stroke-width="3"/>`,
-        windows: `<rect x="28" y="24" width="104" height="92" rx="4" fill="none" stroke="#0f4c3a" stroke-width="5"/><line x1="80" y1="24" x2="80" y2="116" stroke="#b68b3a" stroke-width="3"/>`,
-        kitchen: `<rect x="24" y="24" width="112" height="36" rx="3" fill="#eef1f3" stroke="#0f4c3a" stroke-width="4"/><rect x="24" y="72" width="112" height="48" rx="3" fill="#f5efe2" stroke="#0f4c3a" stroke-width="4"/>`,
-        partitions: `<rect x="24" y="20" width="112" height="100" rx="3" fill="none" stroke="#0f4c3a" stroke-width="4.5"/><line x1="61" y1="20" x2="61" y2="120" stroke="#5c6673" stroke-width="2.5"/>`,
-        shower: `<path d="M52 118V46a22 22 0 0 1 44 0v8" fill="none" stroke="#0f4c3a" stroke-width="4.5" stroke-linecap="round"/>`,
-        facade: `<rect x="26" y="18" width="108" height="104" rx="3" fill="none" stroke="#0f4c3a" stroke-width="5"/><line x1="26" y1="52" x2="134" y2="52" stroke="#b68b3a" stroke-width="3"/>`,
-        curtain: `<rect x="24" y="18" width="112" height="104" rx="3" fill="none" stroke="#0f4c3a" stroke-width="4.5"/><line x1="80" y1="18" x2="80" y2="122" stroke="#b68b3a" stroke-width="3"/>`,
-        skylights: `<path d="M26 96 Q80 22 134 96 Z" fill="none" stroke="#0f4c3a" stroke-width="4.5"/><line x1="80" y1="44" x2="80" y2="96" stroke="#b68b3a" stroke-width="3"/>`,
-        cladding: `<rect x="26" y="22" width="108" height="96" rx="4" fill="none" stroke="#0f4c3a" stroke-width="5"/><line x1="36" y1="48" x2="124" y2="72" stroke="#b68b3a" stroke-width="4"/>`,
-        shutters: `<rect x="28" y="22" width="104" height="96" rx="4" fill="none" stroke="#0f4c3a" stroke-width="4.5"/><line x1="36" y1="54" x2="124" y2="54" stroke="#5c6673" stroke-width="3"/>`,
-        maintenance: `<circle cx="80" cy="70" r="36" fill="none" stroke="#0f4c3a" stroke-width="4"/><circle cx="66" cy="58" r="7" fill="none" stroke="#b68b3a" stroke-width="3.5"/>`
-      };
-      return `<svg viewBox="0 0 160 140" aria-hidden="true">${icons[id] || icons.doors}</svg>`;
+    function serviceGraphicSvg(id) {
+      if (id === "maintenance") {
+        return `
+          <svg viewBox="0 0 280 170" aria-hidden="true">
+            <rect x="18" y="16" width="244" height="138" rx="14" fill="#ffffff" stroke="#0f4c3a" stroke-width="2.5"/>
+            <path d="M72 52 L116 96" stroke="#0f4c3a" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="66" cy="46" r="14" fill="none" stroke="#b68b3a" stroke-width="6"/>
+            <circle cx="122" cy="102" r="14" fill="none" stroke="#0f4c3a" stroke-width="6"/>
+            <rect x="156" y="44" width="68" height="22" rx="6" fill="#eef1f3" stroke="#0f4c3a" stroke-width="2.5"/>
+            <circle cx="172" cy="55" r="4" fill="#b68b3a"/>
+            <circle cx="208" cy="55" r="4" fill="#b68b3a"/>
+            <rect x="156" y="82" width="68" height="44" rx="6" fill="#f5efe2" stroke="#b68b3a" stroke-width="2.5"/>
+            <line x1="168" y1="98" x2="212" y2="98" stroke="#0f4c3a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="168" y1="112" x2="198" y2="112" stroke="#5c6673" stroke-width="3" stroke-linecap="round"/>
+            <text x="140" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#0f4c3a">MAINTENANCE &amp; HARDWARE</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 200 150" aria-hidden="true">
+          <rect x="30" y="20" width="140" height="110" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="4"/>
+          <line x1="100" y1="20" x2="100" y2="130" stroke="#b68b3a" stroke-width="3"/>
+          <line x1="30" y1="75" x2="170" y2="75" stroke="#5c6673" stroke-width="2.5"/>
+        </svg>
+      `;
     }
 
     let lang = "ar";
@@ -796,21 +796,26 @@
     function renderStage() {
       const item = SERVICES[activeIndex];
       const photo = document.getElementById("stagePhoto");
-      const fallback = document.getElementById("stageFallback");
+      const graphic = document.getElementById("stageGraphic");
 
-      fallback.style.display = "none";
-      fallback.innerHTML = fallbackSvgMarkup(item.id);
-      photo.style.display = "block";
-      photo.alt = lang === "ar" ? item.arName : item.enName;
-      photo.onerror = () => {
+      if (item.image) {
+        graphic.style.display = "none";
+        graphic.innerHTML = serviceGraphicSvg(item.id);
+        photo.style.display = "block";
+        photo.alt = lang === "ar" ? item.arName : item.enName;
+        photo.onerror = () => {
+          photo.style.display = "none";
+          graphic.style.display = "flex";
+        };
+        photo.src = item.image;
+      } else {
         photo.style.display = "none";
-        fallback.style.display = "flex";
-      };
-      photo.src = item.image;
+        graphic.style.display = "flex";
+        graphic.innerHTML = serviceGraphicSvg(item.id);
+      }
 
       document.getElementById("stageName").textContent = lang === "ar" ? item.arName : item.enName;
       document.getElementById("stageCat").textContent = lang === "ar" ? item.arCat : item.enCat;
-      document.getElementById("hubNum").textContent = `${activeIndex + 1} / ${SERVICES.length}`;
 
       const plate = document.getElementById("compassPlate");
       plate.style.transform = `rotate(${currentAngle}deg)`;
@@ -876,12 +881,18 @@
         );
         const svgId = `boxSvg_${activeCat}_${idx}`;
 
+        const mediaHtml = s.image
+          ? `
+            <img src="${s.image}" alt="${name}"
+                 onerror="this.style.display='none'; document.getElementById('${svgId}').style.display='flex';" />
+            <div class="big-box-graphic" id="${svgId}" style="display:none;">${serviceGraphicSvg(s.id)}</div>
+          `
+          : `<div class="big-box-graphic" id="${svgId}">${serviceGraphicSvg(s.id)}</div>`;
+
         return `
           <article class="big-service-box">
             <div class="big-box-media">
-              <img src="${s.image}" alt="${name}"
-                   onerror="this.style.display='none'; document.getElementById('${svgId}').style.display='flex';" />
-              <div class="big-box-fallback" id="${svgId}">${fallbackSvgMarkup(s.id)}</div>
+              ${mediaHtml}
             </div>
             <div class="big-box-body">
               <div class="big-box-top">
