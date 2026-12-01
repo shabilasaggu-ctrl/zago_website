@@ -187,6 +187,22 @@
     .compass-hub-txt { font-size: 1.25rem; font-weight: 800; color: #f8e2b2; line-height: 1.1; }
     .compass-hub-sub { font-size: 0.68rem; color: rgba(255, 255, 255, 0.92); margin-top: 4px; }
 
+    @media (max-width: 640px) {
+      .stage-card { padding: 14px 12px; }
+      .stage-top { margin-bottom: 12px; padding-bottom: 8px; }
+      .stage-stack { gap: 12px; }
+      .square-box { width: min(100%, 220px); border-radius: 14px; }
+      .square-media { padding: 8px; }
+      .square-bar { padding: 7px 10px; }
+      .square-title { font-size: 0.82rem; }
+      .compass-wrap { width: 196px; height: 196px; }
+      .compass-tick { height: 7px; transform-origin: 50% 90px; }
+      .compass-hub-txt { font-size: 1rem; }
+      .compass-hub-sub { font-size: 0.58rem; }
+      .dial-nav { gap: 8px; }
+      .dial-btn { padding: 5px 12px; font-size: 0.78rem; }
+    }
+
     .dial-nav { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .dial-btns { display: flex; gap: 10px; }
     .dial-btn {
@@ -378,7 +394,6 @@
   </footer>
 
   <script>
-    // یہاں اپنا لوگو تبدیل کریں: مثلاً "assets/logo.png" یا آن لائن لنک
     const BRAND_LOGO_SRC = "assets/logo.jpg";
     const PHONE = "0581957352";
     const WA_URL = "https://wa.me/966581957352?text=";
@@ -452,9 +467,8 @@
       { cat: "cladding", img: "", ar: "Curtain Walls", en: "Curtain Walls", dAr: "أنظمة واجهات ستائرية متكاملة للمباني الحديثة.", dEn: "Curtain wall glazing systems for buildings.", icon: "facade" },
       { cat: "cladding", img: "", ar: "مظلات ولوفر ألمنيوم", en: "Aluminum Louvers", dAr: "شرائح ومظلات ألمنيوم للتهوية وتخفيف الشمس.", dEn: "Louvers and sun shades for bright climates.", icon: "louver" },
       { cat: "aluminum", img: "", ar: "درابزين زجاج وألمنيوم", en: "Glass & Aluminum Railings", dAr: "درابزين آمن للسلالم والشرفات والأسطح.", dEn: "Railings for stairs, balconies, and terraces.", icon: "railing" },
-      { cat: "glass", img: "", ar: "واجهات محلات متكاملة", en: "Commercial Shopfronts", dAr: "واجهات محلات تجارية بأبواب وإطارات متينة.", dEn: "Commercial shopfronts and entry doors.", icon: "shopfront" }    
-      { cat: "maintenance", img: "assets/mirrors.webp", ar: "الصيانة والإصلاح", en: "Maintenance & Repair", dAr: "صيانة الأبواب والنوافذ والإكسسوارات والمرايا والحلول الزجاجية.", dEn: "Repair and servicing for doors, windows, hardware, mirrors, and glass.", dArFull: "صيانة الأبواب والنوافذ والمرايا والإكسسوارات", dEnFull: "Doors, windows, mirrors & hardware repair", icon: "repair" }
-
+      { cat: "glass", img: "", ar: "واجهات محلات متكاملة", en: "Commercial Shopfronts", dAr: "واجهات محلات تجارية بأبواب وإطارات متينة.", dEn: "Commercial shopfronts and entry doors.", icon: "shopfront" },
+      { cat: "maintenance", img: "assets/maintenance.jpg", ar: "الصيانة والإصلاح", en: "Maintenance & Repair", dAr: "صيانة الأبواب والنوافذ وتبديل الإكسسوارات والربلات.", dEn: "Repair and maintenance of doors, windows, and hardware.", icon: "repair" }
     ];
 
     function makeSvg(type, big) {
@@ -500,9 +514,12 @@
     function renderTicks() {
       const plate = document.getElementById("compassPlate");
       plate.innerHTML = "";
+      const isMobile = window.matchMedia("(max-width: 640px)").matches;
+      const originY = isMobile ? 90 : 122;
       for (let i = 0; i < SERVICES.length; i++) {
         const t = document.createElement("span");
         t.className = "compass-tick";
+        t.style.transformOrigin = `50% ${originY}px`;
         t.style.transform = `translateX(-50%) rotate(${(360 / SERVICES.length) * i}deg)`;
         plate.appendChild(t);
       }
@@ -648,6 +665,7 @@
     document.getElementById("prevBtn").onclick = () => selectService(idx - 1);
     document.getElementById("nextBtn").onclick = () => selectService(idx + 1);
     document.getElementById("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); };
+    window.addEventListener("resize", renderTicks);
 
     renderTicks();
     applyLogo();
