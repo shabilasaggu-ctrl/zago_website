@@ -456,7 +456,7 @@
       .hero-photo-box { height: 185px; }
       .big-box-media { height: 190px; }
     }
-  </style>
+      /* Mobile usability: compact header/showcase, large tap targets, fixed contact bar */     .mobile-contact-bar{display:none;}     @media (max-width:700px){       html,body{overflow-x:hidden;max-width:100%;}       body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));}       img,svg{max-width:100%;}       section[id]{scroll-margin-top:78px;}       .topbar-inner{padding:6px 12px;gap:8px;flex-wrap:nowrap;}       .brand-box{gap:8px;min-width:0;}       .logo-slot{width:42px;height:42px;border-radius:10px;flex:0 0 auto;}       .brand-title{font-size:.92rem;line-height:1.25;}       .brand-sub{font-size:.72rem;line-height:1.3;}       .actions{gap:6px;flex-wrap:nowrap;flex:0 0 auto;}       .actions .btn{width:auto;}       #topCallBtn,#topWaBtn{display:none;}       .btn{min-height:44px;padding:10px 14px;}       .wrap{padding:10px 12px 20px;}       .hero{padding:14px;gap:10px;margin-bottom:12px;}       .hero h2{font-size:1.15rem;line-height:1.35;}       .hero p{font-size:.88rem;line-height:1.55;}       .hero-photo-box{height:118px;}       .panel{padding:12px;margin-bottom:14px;}       .panel-head{margin-bottom:8px;padding-bottom:6px;}       .stage-box{gap:8px;}       .screen-frame{width:min(238px,100%);}       .compass-wrap{width:132px;height:132px;}       .compass-plate{width:122px;height:122px;}       .compass-plate svg{width:100%;height:100%;display:block;}       .compass-hub{width:62px;height:62px;font-size:.68rem;}       .stage-controls{gap:10px;}       .step-btn{min-height:44px;padding:10px 20px;}       .dots{gap:2px;}       .dot{width:28px;height:28px;background:radial-gradient(circle,#c5cfd6 0 4.5px,transparent 5.5px);}       .dot.active{background:radial-gradient(circle,var(--emerald) 0 5.5px,transparent 6.5px);transform:none;}       .filter-btn{min-height:44px;padding:10px 14px;}       .mini-btn{min-height:48px;display:flex;align-items:center;justify-content:center;}       .big-box-media{height:168px;}       .footer-links a{min-height:44px;display:inline-flex;align-items:center;}       .mobile-contact-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(248,247,244,.98);border-top:1.5px solid var(--silver-line);box-shadow:0 -4px 16px rgba(15,76,58,.14);}       .mobile-contact-bar a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;font-size:1rem;text-decoration:none;color:#fff;}       .mobile-contact-bar .mcb-wa{background:#14804a;}       .mobile-contact-bar .mcb-call{background:var(--emerald);}     }   </style>
 </head>
 <body>
   <header class="topbar">
@@ -554,7 +554,7 @@
         <a href="https://share.google/Aiqx7cO1sp6oJZvkr" target="_blank" rel="noopener" id="footMap">عرض الموقع على الخريطة</a>
       </div>
     </div>
-  </footer>
+  </footer> <nav class="mobile-contact-bar" aria-label="Contact"><a id="mobileWaBtn" class="mcb-wa" href="https://wa.me/966581957352" target="_blank" rel="noopener">واتساب</a><a id="mobileCallBtn" class="mcb-call" href="tel:+966581957352">اتصال</a></nav>
 
   <script>
     const SERVICES = [
@@ -977,7 +977,7 @@
       renderServiceBoxes();
     }
 
-    function applyLang() {
+    function applyLang() { document.getElementById("mobileWaBtn").textContent = TEXT[lang].waCard; document.getElementById("mobileCallBtn").textContent = TEXT[lang].callCard;
       const t = TEXT[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
