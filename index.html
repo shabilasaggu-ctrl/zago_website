@@ -937,8 +937,8 @@
         const desc = lang === "ar" ? s.arDesc : s.enDesc;
         const msg = encodeURIComponent(
           lang === "ar"
-            ? `مرحباً زاجو، أرغب بالاستفسار عن خدمة: ${s.arName}`
-            : `Hello ZAGO, I would like to inquire about: ${s.enName}`
+            ? `السلام عليكم، أستفسر عن ${s.arName}${s.arName.endsWith("في المدينة المنورة") ? "" : " في المدينة المنورة"}. هل يمكنكم إرسال التفاصيل؟`
+            : `Hello, I would like to ask about ${s.enName}${s.enName.endsWith("in Madinah") ? "" : " in Madinah"}. Could you please send me the details?`
         );
         const imgId = `boxImg_${activeCat}_${idx}`;
         const fbId = `boxFb_${activeCat}_${idx}`;
@@ -977,7 +977,7 @@
       renderServiceBoxes();
     }
 
-    function applyLang() { document.getElementById("mobileWaBtn").textContent = TEXT[lang].waCard; document.getElementById("mobileCallBtn").textContent = TEXT[lang].callCard;
+    function applyLang() { document.getElementById("mobileWaBtn").textContent = TEXT[lang].waCard; document.getElementById("mobileCallBtn").textContent = TEXT[lang].callCard; const generalWaMsg = encodeURIComponent(lang === "ar" ? "السلام عليكم، أستفسر عن أعمال الألمنيوم والزجاج في المدينة المنورة. هل يمكنكم إرسال التفاصيل؟" : "Hello, I would like to ask about aluminium and glass works in Madinah. Could you please send me the details?"); document.getElementById("mobileWaBtn").href = "https://wa.me/966581957352?text=" + generalWaMsg; document.getElementById("topWaBtn").href = "https://wa.me/966581957352?text=" + generalWaMsg;
       const t = TEXT[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
